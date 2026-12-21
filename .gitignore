@@ -1,0 +1,25 @@
+# Gradle / build output
+.gradle/
+.kotlin/
+build/
+/local.properties
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Android / misc
+*.apk
+*.aab
+*.keystore
+*.jks
+captures/
+screenshot*.png
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Release signing key: never commit, back it up!
+signing/

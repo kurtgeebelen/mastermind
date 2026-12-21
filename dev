@@ -1,0 +1,151 @@
+#!/usr/bin/env bash
+# Developer entry point: everything runs inside the mastermind-dev container.
+#
+#   ./dev up | down | rebuild | shell
+#   ./dev gradle <tasks...>        e.g. ./dev gradle test assembleDebug
+#   ./dev test                     all JVM unit tests (engine + app)
+#   ./dev build                    debug APK -> app/build/outputs/apk/debug/
+#   ./dev install                  build, install and launch the dev app on all connected devices
+#   ./dev release                  build the signed release APK -> app/build/outputs/apk/release/
+#   ./dev install-release          build, install, precompile and launch the release app
+#   ./dev publish                  test, build and publish the release APK on GitHub (see README)
+#   ./dev adb <args...>            e.g. ./dev adb devices
+#   ./dev emulator start|stop|log  headless emulator (KVM accelerated)
+#   ./dev screenshot [file.png]    screenshot of the connected device/emulator
+#
+# With several devices connected, set ANDROID_SERIAL to pick one, e.g.
+#   ANDROID_SERIAL=emulator-5554 ./dev screenshot
+set -euo pipefail
+cd "$(dirname "$0")"
+
+export HOST_UID=$(id -u) HOST_GID=$(id -g)
+export KVM_GID=$(getent group kvm | cut -d: -f3 || echo 109)
+export PLUGDEV_GID=$(getent group plugdev | cut -d: -f3 || echo 46)
+
+APP_ID=io.github.kurtgeebelen.codekraker     # release; the dev build adds ".debug"
+ACTIVITY=io.github.kurtgeebelen.codekraker.MainActivity
+AVD_NAME=mastermind
+SYSTEM_IMAGE="system-images;android-37.0;google_apis;x86_64"
+
+compose() { docker compose "$@"; }
+
+ensure_up() {
+  if [ -z "$(compose ps -q --status running android 2>/dev/null)" ]; then
+    compose up -d --build android >&2
+  fi
+}
+
+# Run a command in the container (with a TTY only when we have one).
+run() {
+  ensure_up
+  local tty=-T
+  [ -t 0 ] && [ -t 1 ] && tty=
+  compose exec $tty ${ANDROID_SERIAL:+-e ANDROID_SERIAL=$ANDROID_SERIAL} android "$@"
+}
+
+# Run "$1" (which may use $s, the device serial) for every connected device, or only ANDROID_SERIAL.
+for_each_device() {
+  run bash -c "for s in \${ANDROID_SERIAL:-\$(adb devices | awk 'NR>1 && \$2==\"device\" {print \$1}')}; do $1; done"
+}
+launch_all() { for_each_device "adb -s \$s shell am start -n $1/$ACTIVITY"; }
+
+cmd=${1:-help}; shift || true
+case "$cmd" in
+  up)       compose up -d --build android ;;
+  down)     compose down ;;
+  rebuild)  compose build --pull android && compose up -d --force-recreate android ;;
+  shell)    run bash ;;
+  gradle)   run ./gradlew "$@" ;;
+  test)     run ./gradlew test "$@" ;;
+  build)    run ./gradlew assembleDebug "$@" ;;
+  install)
+    run ./gradlew installDebug "$@"
+    launch_all "$APP_ID.debug"
+    ;;
+  release)  run ./gradlew assembleRelease "$@" ;;
+  install-release)
+    [ -f signing/keystore.properties ] || { echo "No signing key in signing/ (see README)" >&2; exit 1; }
+    run ./gradlew installRelease "$@"
+    # Compile the app ahead of time now, instead of whenever Android gets to it.
+    for_each_device "adb -s \$s shell cmd package compile -m speed-profile -f $APP_ID"
+    launch_all "$APP_ID"
+    ;;
+  publish)
+    # The build runs in the container; git and gh run on the host, with your GitHub login.
+    version=$(sed -n 's/^ *versionName = "\(.*\)"$/\1/p' app/build.gradle.kts)
+    tag=v$version
+    changes=$(awk -v v="$version" '/^## / { p = ($2 == v); next } p' CHANGELOG.md)
+    fail() { echo "$*" >&2; exit 1; }
+    command -v gh >/dev/null || fail "Install the GitHub CLI (gh) and run 'gh auth login' first"
+    [ -f signing/keystore.properties ] || fail "No signing key in signing/ (see README)"
+    [ -z "$(git status --porcelain)" ] || fail "Commit your changes first: the release is built from the last commit"
+    [ -n "${changes//[[:space:]]/}" ] || fail "Add a '## $version' section to CHANGELOG.md first"
+    ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null ||
+      fail "$tag already exists: raise versionCode and versionName in app/build.gradle.kts"
+    git fetch -q origin
+    [ "$(git rev-parse HEAD)" = "$(git rev-parse '@{u}')" ] || fail "Push (or pull) first: the release is tagged on the commit GitHub has"
+
+    run ./gradlew test assembleRelease
+    mkdir -p build/dist
+    apk=build/dist/codekraker-$version.apk
+    cp app/build/outputs/apk/release/app-release.apk "$apk"
+    cert=$(run bash -c "\$(ls -d \$ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner verify --print-certs $apk" |
+      awk -F'digest: ' '/certificate SHA-256 digest/ { print $2; exit }')
+    [ -n "$cert" ] || fail "$apk is not signed"
+    sha=$(sha256sum "$apk" | cut -d' ' -f1)
+
+    notes=build/dist/notes-$version.md
+    cat > "$notes" <<NOTES
+$changes
+
+## Installing
+
+1. On your Android phone (Android 8.0 or newer), download **codekraker-$version.apk** below, under *Assets*.
+2. Open the downloaded file. The first time, Android asks whether your browser (or file manager) may install apps: allow it, go back and tap *Install*. If Google Play Protect says it doesn't know the app, choose to install anyway.
+3. To update later, install a newer APK the same way. Your saved games are kept.
+
+## Installeren
+
+1. Download op je Android-telefoon (Android 8.0 of nieuwer) **codekraker-$version.apk** hieronder, bij *Assets*.
+2. Open het gedownloade bestand. De eerste keer vraagt Android of je browser (of bestandsbeheer) apps mag installeren: sta dat toe, ga terug en tik op *Installeren*. Als Google Play Protect zegt dat het de app niet kent, kies je om toch te installeren.
+3. Een nieuwere versie installeer je later op dezelfde manier. Je bewaarde spellen blijven behouden.
+
+## Checksums
+
+- APK, SHA-256: \`$sha\`
+- Signing certificate, SHA-256 (the same for every release): \`$cert\`
+NOTES
+
+    git tag -a "$tag" -m "Codekraker $version"
+    git push -q origin "$tag"
+    gh release create "$tag" "$apk" --verify-tag --title "Codekraker $version" --notes-file "$notes"
+    ;;
+  adb)      run adb "$@" ;;
+  emulator)
+    case "${1:-start}" in
+      start)
+        run bash -c "avdmanager list avd -c | grep -qx $AVD_NAME || \
+          echo no | avdmanager create avd -n $AVD_NAME -k '$SYSTEM_IMAGE' -d pixel_7"
+        ensure_up
+        compose exec -T -d android bash -c "emulator -avd $AVD_NAME -no-window -no-audio \
+          -no-boot-anim -no-snapshot -gpu swiftshader_indirect > /home/dev/emulator.log 2>&1"
+        echo "Waiting for emulator to boot..."
+        run adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done'
+        run adb devices
+        ;;
+      stop) run adb emu kill || true ;;
+      log)  run tail -n 50 /home/dev/emulator.log ;;
+      *)    echo "usage: ./dev emulator start|stop|log" >&2; exit 1 ;;
+    esac
+    ;;
+  screenshot)
+    out=${1:-screenshot.png}
+    ensure_up
+    compose exec -T ${ANDROID_SERIAL:+-e ANDROID_SERIAL=$ANDROID_SERIAL} android adb exec-out screencap -p > "$out"
+    echo "saved $out"
+    ;;
+  help|*)
+    # print the comment block at the top of this file
+    awk 'NR == 1 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"
+    ;;
+esac

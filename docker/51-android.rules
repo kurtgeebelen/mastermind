@@ -1,0 +1,9 @@
+# Lets members of 'plugdev' talk to any Android device in USB-debugging (adb)
+# mode, matched on the ADB interface (class ff, subclass 42, protocol 01) so it
+# works for every phone vendor. Needed because ./dev runs adb as your user
+# inside the container, not as root.
+#
+# Install on the host (once):
+#   sudo cp docker/51-android.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{ID_USB_INTERFACES}=="*:ff4201:*", MODE="0660", GROUP="plugdev"

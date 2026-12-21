@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Codekraker</string>
+
+    <string name="menu_continue">Verder spelen</string>
+    <string name="menu_rules">Spelregels</string>
+    <string name="preset_easy">Makkelijk</string>
+    <string name="preset_easy_text">4 plaatsen, 6 kleuren, elke kleur hoogstens één keer. 10 beurten.</string>
+    <string name="preset_classic">Klassiek</string>
+    <string name="preset_classic_text">4 plaatsen, 6 kleuren, een kleur mag terugkomen. 10 beurten.</string>
+    <string name="preset_hard">Moeilijk</string>
+    <string name="preset_hard_text">5 plaatsen, 8 kleuren, een kleur mag terugkomen. 12 beurten.</string>
+    <string name="menu_alone">Alleen</string>
+    <string name="menu_alone_text">De telefoon maakt een geheime code, en jij kraakt hem.</string>
+    <string name="new_game">Nieuw spel</string>
+    <string name="confirm_new_title">Nieuw spel starten?</string>
+    <string name="confirm_new_text">Het huidige spel wordt gestopt.</string>
+    <string name="cancel">Annuleren</string>
+    <string name="pins_help">Een zwarte pion: een juiste kleur op de juiste plaats. Een witte pion: een juiste kleur op een verkeerde plaats.</string>
+
+    <string name="color_1">Rood</string>
+    <string name="color_2">Blauw</string>
+    <string name="color_3">Groen</string>
+    <string name="color_4">Geel</string>
+    <string name="color_5">Oranje</string>
+    <string name="color_6">Paars</string>
+    <string name="color_7">Turkoois</string>
+    <string name="color_8">Roze</string>
+    <string name="color_9">Wit</string>
+
+    <string name="menu">Menu</string>
+    <string name="erase">Wissen</string>
+    <string name="guess">Raden</string>
+    <string name="close">Sluiten</string>
+    <string name="ok">OK</string>
+    <string name="turn_guess">Jouw beurt: doe een gok</string>
+    <string name="cracked_title">Gekraakt!</string>
+    <string name="not_cracked_title">Niet gekraakt</string>
+    <plurals name="start_text">
+        <item quantity="one">Kraak de code in %d beurt.</item>
+        <item quantity="other">Kraak de code in %d beurten.</item>
+    </plurals>
+    <string name="row_result">Gok %1$d: %2$s</string>
+    <string name="pins_none">geen pionnen</string>
+    <string name="pins_black">%d zwart</string>
+    <string name="pins_white">%d wit</string>
+    <string name="pins_separator">", "</string>
+    <plurals name="won_text">
+        <item quantity="one">Je kraakte de code in %d beurt!</item>
+        <item quantity="other">Je kraakte de code in %d beurten.</item>
+    </plurals>
+    <string name="lost_text">De code zie je bovenaan.</string>
+    <string name="secret_hidden">Geheime code</string>
+
+    <!-- Spelen op twee telefoons -->
+    <string name="menu_friend">Tegen een vriend</string>
+    <string name="menu_friend_text">Elk op je eigen telefoon of tablet, op dezelfde wifi. De ene maakt een code, de andere kraakt hem. De telefoon die het spel start, kiest de spelregels.</string>
+    <string name="friend_host">Spel starten</string>
+    <string name="friend_join">Meedoen</string>
+    <string name="friend_continue">Verder spelen tegen %1$s</string>
+    <string name="friend_continue_unnamed">Verder met het spel op twee telefoons</string>
+    <string name="host_title">Wachten op een vriend</string>
+    <string name="host_text">Open Codekraker op de andere telefoon en tik op „Meedoen”. Beide telefoons moeten op dezelfde wifi zitten.</string>
+    <string name="host_name">Deze telefoon heet „%1$s”.</string>
+    <string name="host_rules">Spelregels: %1$s</string>
+    <string name="join_title">Meedoen</string>
+    <string name="join_searching">Spellen zoeken op deze wifi…</string>
+    <string name="join_none">Nog geen spel gevonden. Zit de andere telefoon op dezelfde wifi, met „Spel starten” open?</string>
+    <string name="connecting">Verbinden…</string>
+    <string name="connection_lost">Verbinding verbroken. Wachten op %1$s…</string>
+
+    <string name="joined">%1$s is er!</string>
+    <string name="choose_maker">Wie maakt de code?</string>
+    <string name="maker_me">Ik</string>
+    <string name="maker_them">%1$s</string>
+    <string name="waiting_game">Wachten tot %1$s een spel start…</string>
+    <string name="waiting_new_game">Wachten tot %1$s het volgende spel start…</string>
+    <string name="score">Jij %1$d – %2$d %3$s</string>
+    <string name="score_help">Wie de code maakt, krijgt een punt per beurt, en nog een als de code niet gekraakt wordt.</string>
+    <string name="setup_title">Maak een geheime code</string>
+    <string name="setup_text">%1$s probeert hem te kraken. Tik een kleur voor elke plaats.</string>
+    <string name="random">Willekeurig</string>
+    <string name="ready">Klaar</string>
+    <string name="pins_who">Wie zet de pionnen?</string>
+    <string name="pins_auto">De app</string>
+    <string name="pins_auto_text">Antwoordt meteen op elke gok.</string>
+    <string name="pins_manual">Ik</string>
+    <string name="pins_manual_text">Zoals op een echt bord: je zet zelf de zwarte en witte pionnen.</string>
+    <string name="waiting_code">%1$s maakt een geheime code…</string>
+    <string name="waiting_answer">Wachten op het antwoord…</string>
+    <string name="waiting_pins">%1$s zet de pionnen…</string>
+    <string name="waiting_guess">Wachten op de gok van %1$s…</string>
+    <plurals name="maker_start">
+        <item quantity="one">%1$s heeft %2$d beurt om je code te kraken.</item>
+        <item quantity="other">%1$s heeft %2$d beurten om je code te kraken.</item>
+    </plurals>
+    <string name="your_code">Jouw code</string>
+    <string name="their_guess">Gok %1$d</string>
+    <string name="place_pins">Zet je pionnen</string>
+    <string name="pins_tap">Tik op een gaatje: zwart, wit, leeg.</string>
+    <string name="answer">Antwoorden</string>
+    <string name="their_cracked_title">Code gekraakt</string>
+    <plurals name="their_cracked_text">
+        <item quantity="one">%1$s kraakte je code in %2$d beurt.</item>
+        <item quantity="other">%1$s kraakte je code in %2$d beurten.</item>
+    </plurals>
+    <string name="their_not_cracked_title">Je code hield stand!</string>
+    <string name="their_not_cracked_text">%1$s kraakte je code niet.</string>
+    <plurals name="won_duel_text">
+        <item quantity="one">Je kraakte de code van %1$s in %2$d beurt!</item>
+        <item quantity="other">Je kraakte de code van %1$s in %2$d beurten.</item>
+    </plurals>
+    <string name="lost_duel_text">De code van %1$s zie je bovenaan.</string>
+    <plurals name="points_me">
+        <item quantity="one">Jij krijgt %d punt.</item>
+        <item quantity="other">Jij krijgt %d punten.</item>
+    </plurals>
+    <plurals name="points_them">
+        <item quantity="one">%1$s krijgt %2$d punt.</item>
+        <item quantity="other">%1$s krijgt %2$d punten.</item>
+    </plurals>
+    <string name="verdict_right_manual">Alle pionnen van %1$s stonden juist.</string>
+    <string name="verdict_right_auto">Gecontroleerd: elk antwoord klopt met de code die %1$s bij het begin maakte.</string>
+    <string name="verdict_mistakes">%1$s zette enkele pionnen verkeerd. Die rijen zijn rood gemarkeerd.</string>
+    <string name="verdict_dishonest">Let op: de antwoorden van %1$s kloppen niet met de code!</string>
+    <string name="verdict_pending">De antwoorden worden gecontroleerd…</string>
+    <string name="verdict_mine_right">Je zette alle pionnen juist.</string>
+    <string name="verdict_mine_mistakes">Je zette enkele pionnen verkeerd. Die rijen zijn rood gemarkeerd.</string>
+    <string name="leave">Verlaten</string>
+    <string name="leave_title">Het spel verlaten?</string>
+    <string name="leave_text">%1$s ziet dat je weg bent.</string>
+    <string name="problem_title">Spel op twee telefoons</string>
+    <string name="problem_version">De twee telefoons hebben een andere versie van Codekraker. Werk de app op beide telefoons bij.</string>
+    <string name="problem_busy">Dat spel heeft al twee spelers.</string>
+    <string name="problem_left">De andere speler heeft het spel verlaten.</string>
+    <string name="problem_broken">De andere telefoon stuurde iets onmogelijks, dus het spel is gestopt.</string>
+    <string name="problem_connect">Kon dat spel niet bereiken. Probeer het opnieuw.</string>
+    <string name="problem_network">Deze telefoon kan het netwerk niet gebruiken voor spellen. Staat wifi aan?</string>
+    <string name="permission_title">Toestemming nodig</string>
+    <string name="permission_text">Om op twee telefoons te spelen heeft Codekraker de toestemming „Apparaten in de buurt” nodig. De app gebruikt die alleen om met de andere telefoon op je wifi te praten. Je kunt ze geven in de instellingen van de app.</string>
+</resources>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default (English) strings. Dutch translations live in values-nl/strings.xml. -->
+<resources>
+    <string name="app_name">Codebreaker</string>
+
+    <!-- Menu -->
+    <string name="menu_continue">Continue game</string>
+    <string name="menu_rules">Rules</string>
+    <string name="preset_easy">Easy</string>
+    <string name="preset_easy_text">4 pegs, 6 colours, every colour at most once. 10 guesses.</string>
+    <string name="preset_classic">Classic</string>
+    <string name="preset_classic_text">4 pegs, 6 colours, a colour may come back. 10 guesses.</string>
+    <string name="preset_hard">Hard</string>
+    <string name="preset_hard_text">5 pegs, 8 colours, a colour may come back. 12 guesses.</string>
+    <string name="menu_alone">Alone</string>
+    <string name="menu_alone_text">The phone makes a secret code, and you crack it.</string>
+    <string name="new_game">New game</string>
+    <string name="confirm_new_title">Start a new game?</string>
+    <string name="confirm_new_text">The current game will be stopped.</string>
+    <string name="cancel">Cancel</string>
+    <string name="pins_help">A black pin: a right colour in the right place. A white pin: a right colour in a wrong place.</string>
+
+    <!-- Colours of the pegs, read out by TalkBack -->
+    <string name="color_1">Red</string>
+    <string name="color_2">Blue</string>
+    <string name="color_3">Green</string>
+    <string name="color_4">Yellow</string>
+    <string name="color_5">Orange</string>
+    <string name="color_6">Purple</string>
+    <string name="color_7">Turquoise</string>
+    <string name="color_8">Pink</string>
+    <string name="color_9">White</string>
+
+    <!-- Playing -->
+    <string name="menu">Menu</string>
+    <string name="erase">Erase</string>
+    <string name="guess">Guess</string>
+    <string name="close">Close</string>
+    <string name="ok">OK</string>
+    <string name="turn_guess">Your turn: make a guess</string>
+    <string name="cracked_title">Cracked!</string>
+    <string name="not_cracked_title">Not cracked</string>
+    <plurals name="start_text">
+        <item quantity="one">Crack the code in %d guess.</item>
+        <item quantity="other">Crack the code in %d guesses.</item>
+    </plurals>
+    <!-- %1$d: the number of the guess; %2$s: the pins, e.g. "2 black, 1 white" -->
+    <string name="row_result">Guess %1$d: %2$s</string>
+    <string name="pins_none">no pins</string>
+    <string name="pins_black">%d black</string>
+    <string name="pins_white">%d white</string>
+    <string name="pins_separator">", "</string>
+    <plurals name="won_text">
+        <item quantity="one">You cracked the code in %d guess!</item>
+        <item quantity="other">You cracked the code in %d guesses.</item>
+    </plurals>
+    <string name="lost_text">The code is shown at the top.</string>
+    <string name="secret_hidden">Secret code</string>
+
+    <!-- Two-phone play: finding each other -->
+    <string name="menu_friend">Against a friend</string>
+    <string name="menu_friend_text">Each on your own phone or tablet, on the same Wi-Fi. One makes a code, the other cracks it. The phone that starts the game chooses the rules.</string>
+    <string name="friend_host">Start a game</string>
+    <string name="friend_join">Join a game</string>
+    <string name="friend_continue">Continue against %1$s</string>
+    <string name="friend_continue_unnamed">Continue the game on two phones</string>
+    <string name="host_title">Waiting for a friend</string>
+    <string name="host_text">On the other phone, open Codebreaker and tap “Join a game”. Both phones must be on the same Wi-Fi.</string>
+    <string name="host_name">This phone is called “%1$s”.</string>
+    <string name="host_rules">Rules: %1$s</string>
+    <string name="join_title">Join a game</string>
+    <string name="join_searching">Looking for games on this Wi-Fi…</string>
+    <string name="join_none">No game found yet. Is the other phone on the same Wi-Fi, with “Start a game” open?</string>
+    <string name="connecting">Connecting…</string>
+    <string name="connection_lost">Connection lost. Waiting for %1$s…</string>
+
+    <!-- Two-phone play: the games -->
+    <string name="joined">%1$s is here!</string>
+    <string name="choose_maker">Who makes the code?</string>
+    <string name="maker_me">I do</string>
+    <!-- %1$s: the other phone's name -->
+    <string name="maker_them">%1$s</string>
+    <string name="waiting_game">Waiting for %1$s to start a game…</string>
+    <string name="waiting_new_game">Waiting for %1$s to start the next game…</string>
+    <string name="score">You %1$d – %2$d %3$s</string>
+    <string name="score_help">The code maker gets a point for every guess, and one more if the code isn\'t cracked.</string>
+    <string name="setup_title">Make a secret code</string>
+    <string name="setup_text">%1$s will try to crack it. Tap a colour for each peg.</string>
+    <string name="random">Random</string>
+    <string name="ready">Ready</string>
+    <string name="pins_who">Who places the pins?</string>
+    <string name="pins_auto">The app</string>
+    <string name="pins_auto_text">Answers every guess at once.</string>
+    <string name="pins_manual">Me</string>
+    <string name="pins_manual_text">As on a real board: you place the black and white pins yourself.</string>
+    <string name="waiting_code">%1$s is making a secret code…</string>
+    <string name="waiting_answer">Waiting for the answer…</string>
+    <string name="waiting_pins">%1$s is placing the pins…</string>
+    <string name="waiting_guess">Waiting for %1$s\'s guess…</string>
+    <plurals name="maker_start">
+        <item quantity="one">%1$s has %2$d guess to crack your code.</item>
+        <item quantity="other">%1$s has %2$d guesses to crack your code.</item>
+    </plurals>
+    <string name="your_code">Your code</string>
+    <string name="their_guess">Guess %1$d</string>
+    <string name="place_pins">Place your pins</string>
+    <string name="pins_tap">Tap a hole: black, white, empty.</string>
+    <string name="answer">Answer</string>
+    <string name="their_cracked_title">Code cracked</string>
+    <plurals name="their_cracked_text">
+        <item quantity="one">%1$s cracked your code in %2$d guess.</item>
+        <item quantity="other">%1$s cracked your code in %2$d guesses.</item>
+    </plurals>
+    <string name="their_not_cracked_title">Your code held!</string>
+    <string name="their_not_cracked_text">%1$s didn\'t crack your code.</string>
+    <plurals name="won_duel_text">
+        <item quantity="one">You cracked the code of %1$s in %2$d guess!</item>
+        <item quantity="other">You cracked the code of %1$s in %2$d guesses.</item>
+    </plurals>
+    <string name="lost_duel_text">The code of %1$s is shown at the top.</string>
+    <plurals name="points_me">
+        <item quantity="one">You get %d point.</item>
+        <item quantity="other">You get %d points.</item>
+    </plurals>
+    <plurals name="points_them">
+        <item quantity="one">%1$s gets %2$d point.</item>
+        <item quantity="other">%1$s gets %2$d points.</item>
+    </plurals>
+    <string name="verdict_right_manual">All pins from %1$s were right.</string>
+    <string name="verdict_right_auto">Checked: every answer fits the code %1$s set at the start.</string>
+    <string name="verdict_mistakes">%1$s placed some pins wrong. Those rows are marked in red.</string>
+    <string name="verdict_dishonest">Watch out: the answers from %1$s don\'t match their code!</string>
+    <string name="verdict_pending">Checking the answers…</string>
+    <string name="verdict_mine_right">You placed all pins right.</string>
+    <string name="verdict_mine_mistakes">You placed some pins wrong. Those rows are marked in red.</string>
+    <string name="leave">Leave</string>
+    <string name="leave_title">Leave the game?</string>
+    <string name="leave_text">%1$s will see that you left.</string>
+    <string name="problem_title">Two-phone game</string>
+    <string name="problem_version">The two phones have different versions of Codebreaker. Update the app on both phones.</string>
+    <string name="problem_busy">That game already has two players.</string>
+    <string name="problem_left">The other player left the game.</string>
+    <string name="problem_broken">The other phone sent something impossible, so the game was stopped.</string>
+    <string name="problem_connect">Couldn\'t reach that game. Try again.</string>
+    <string name="problem_network">This phone can\'t use the network for games. Is Wi-Fi on?</string>
+    <string name="permission_title">Permission needed</string>
+    <string name="permission_text">To play on two phones, Codebreaker needs the “Nearby devices” permission. It only uses it to talk to the other phone on your Wi-Fi. You can allow it in the app\'s settings.</string>
+</resources>

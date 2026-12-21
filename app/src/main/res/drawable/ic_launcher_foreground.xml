@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A row of four coloured pegs on a wooden board, with the answer pins next to it.
+     Everything stays inside the 66 dp circle that every launcher shows. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- board -->
+    <path
+        android:fillColor="#8A6446"
+        android:pathData="M27,43 h51 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-51 a4,4 0 0 1 -4,-4 v-14 a4,4 0 0 1 4,-4 z" />
+    <!-- pegs: red, yellow, green, blue -->
+    <path android:fillColor="#E53935" android:pathData="M30,54 m-4.8,0 a4.8,4.8 0 1 0 9.6,0 a4.8,4.8 0 1 0 -9.6,0" />
+    <path android:fillColor="#FDD835" android:pathData="M41,54 m-4.8,0 a4.8,4.8 0 1 0 9.6,0 a4.8,4.8 0 1 0 -9.6,0" />
+    <path android:fillColor="#43A047" android:pathData="M52,54 m-4.8,0 a4.8,4.8 0 1 0 9.6,0 a4.8,4.8 0 1 0 -9.6,0" />
+    <path android:fillColor="#1E88E5" android:pathData="M63,54 m-4.8,0 a4.8,4.8 0 1 0 9.6,0 a4.8,4.8 0 1 0 -9.6,0" />
+    <!-- shine on the pegs -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.55" android:pathData="M28.4,52.4 m-1.5,0 a1.5,1.5 0 1 0 3.0,0 a1.5,1.5 0 1 0 -3.0,0 M39.4,52.4 m-1.5,0 a1.5,1.5 0 1 0 3.0,0 a1.5,1.5 0 1 0 -3.0,0 M50.4,52.4 m-1.5,0 a1.5,1.5 0 1 0 3.0,0 a1.5,1.5 0 1 0 -3.0,0 M61.4,52.4 m-1.5,0 a1.5,1.5 0 1 0 3.0,0 a1.5,1.5 0 1 0 -3.0,0" />
+    <!-- pins: two black, one white, one empty hole -->
+    <path android:fillColor="#151515" android:pathData="M71.5,50 m-2.1,0 a2.1,2.1 0 1 0 4.2,0 a2.1,2.1 0 1 0 -4.2,0 M71.5,58 m-2.1,0 a2.1,2.1 0 1 0 4.2,0 a2.1,2.1 0 1 0 -4.2,0" />
+    <path android:fillColor="#F7F7F7" android:pathData="M76.5,50 m-2.1,0 a2.1,2.1 0 1 0 4.2,0 a2.1,2.1 0 1 0 -4.2,0" />
+    <path android:fillColor="#4A3223" android:pathData="M76.5,58 m-1.2,0 a1.2,1.2 0 1 0 2.4,0 a1.2,1.2 0 1 0 -2.4,0" />
+</vector>

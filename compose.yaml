@@ -1,0 +1,36 @@
+# Long-running Android dev container. Use the ./dev script rather than calling
+# docker compose directly; it fills in the host-specific variables below.
+name: mastermind
+
+services:
+  android:
+    build:
+      context: docker
+      args:
+        UID: ${HOST_UID:-1000}
+        GID: ${HOST_GID:-1000}
+    image: mastermind-dev:latest
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    command: sleep infinity
+    init: true
+    # Host networking: adb server (5037), emulator ports and Wi-Fi debugging
+    # are reachable exactly as if the tools ran on the host.
+    network_mode: host
+    group_add:
+      - "${KVM_GID:-109}"      # /dev/kvm for the hardware-accelerated emulator
+      - "${PLUGDEV_GID:-46}"   # USB access to the phone (see docker/51-android.rules)
+    devices:
+      - /dev/kvm:/dev/kvm
+    # USB phone: bind the whole USB bus so a phone plugged in later still shows up,
+    # and allow access to USB character devices (major 189).
+    device_cgroup_rules:
+      - "c 189:* rmw"
+    volumes:
+      - .:/workspace
+      - /dev/bus/usb:/dev/bus/usb
+      - home:/home/dev
+    environment:
+      GRADLE_USER_HOME: /home/dev/.gradle
+
+volumes:
+  home:
