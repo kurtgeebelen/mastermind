@@ -2,7 +2,7 @@
 
 Codekraker, a code-breaking game for Android ("Codebreaker" in English). See README.md for the user-facing overview.
 The repo and folder are called `mastermind` (the user's name for it), but never call the app "Mastermind" (a trademark) or copy that game's look: the name, art and texts are our own.
-Status (2026-12-21): version 0.1.0 is built and tested on the JVM and the emulator. Two-phone play has not been tried on real devices yet.
+Status: version 0.1.0 is built and tested on the JVM and the emulator. The user played it between the phone and the tablet on 2026-12-22 ("het werkt").
 
 ## Commands (always via the container, never a host JDK/SDK)
 - `./dev test`: all unit tests. `./dev gradle :engine:test` runs the engine only.
